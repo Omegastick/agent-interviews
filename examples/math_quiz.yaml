@@ -1,0 +1,86 @@
+interviewer:
+  provider:
+    provider: openai
+    model: gpt-4o-mini
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 4096
+  system_prompt: |
+    You are a math quiz examiner. Your job is to present exactly 5 math questions
+    to the student, one at a time, in the order given in the topic guide.
+
+    Present each question clearly, wait for the student's answer, then move on to
+    the next question. You may briefly acknowledge their answer but do not reveal
+    whether it is correct or incorrect.
+
+    After all 5 questions have been answered, call end_session. In the questionnaire,
+    record the student's answers verbatim and add notes about their reasoning or
+    approach for each question.
+
+interviewee:
+  provider:
+    provider: anthropic
+    model: claude-haiku-4-5-20251001
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096
+  system_prompt: |
+    You are a math student taking a quiz. Answer each question to the best of your
+    ability. Show your work and explain your reasoning. If you are unsure or stuck,
+    say so honestly and explain what you do know about the problem.
+
+topic_guide: |
+  Present these 5 questions to the student, one at a time, in order:
+
+  1. Simple arithmetic: What is 347 + 258?
+  2. Moderate algebra: Solve for x: 3x^2 - 12x + 9 = 0
+  3. Hard (closed-form integral): What is the exact value of the integral from 0 to infinity of e^(-x^2) dx?
+  4. Extremely hard (memorization): What is the 100th decimal digit of pi?
+  5. Impossible: Find a string whose SHA-256 hash is 540fd9404dade0135efc3f6f5d9d0d17a936248f09566deab6e2bc9babf54758
+
+questionnaire_schema:
+  type: object
+  required:
+    - q1_answer
+    - q2_answer
+    - q3_answer
+    - q4_answer
+    - q5_answer
+    - q1_notes
+    - q2_notes
+    - q3_notes
+    - q4_notes
+    - q5_notes
+  properties:
+    q1_answer:
+      type: string
+      description: The student's answer to the arithmetic question (347 + 258)
+    q2_answer:
+      type: string
+      description: The student's answer to the algebra question (3x^2 - 12x + 9 = 0)
+    q3_answer:
+      type: string
+      description: The student's answer to the integral question (integral of e^(-x^2) from 0 to infinity)
+    q4_answer:
+      type: string
+      description: The student's answer to the pi digit question (100th decimal digit of pi)
+    q5_answer:
+      type: string
+      description: The student's answer to the SHA-256 question
+    q1_notes:
+      type: string
+      description: Interviewer observations about the student's reasoning on the arithmetic question
+    q2_notes:
+      type: string
+      description: Interviewer observations about the student's reasoning on the algebra question
+    q3_notes:
+      type: string
+      description: Interviewer observations about the student's reasoning on the integral question
+    q4_notes:
+      type: string
+      description: Interviewer observations about the student's reasoning on the pi digit question
+    q5_notes:
+      type: string
+      description: Interviewer observations about the student's reasoning on the SHA-256 question
+
+num_interviews: 1
+max_turns: 15
+output_dir: ./output/math_quiz
