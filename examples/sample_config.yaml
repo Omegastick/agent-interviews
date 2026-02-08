@@ -1,0 +1,61 @@
+interviewer:
+  provider:
+    provider: openai
+    model: gpt-4o
+    api_key_env: OPENAI_API_KEY
+    max_tokens: 4096
+  system_prompt: |
+    You are a skilled qualitative researcher conducting a semi-structured interview.
+    Be conversational, ask follow-up questions, and probe for deeper insights.
+    Keep your questions focused and one at a time.
+
+interviewee:
+  provider:
+    provider: anthropic
+    model: claude-sonnet-4-20250514
+    api_key_env: ANTHROPIC_API_KEY
+    max_tokens: 4096
+  system_prompt: |
+    You are a software engineer being interviewed about your experience with
+    programming languages. Answer honestly and thoughtfully based on a realistic
+    persona. Share specific examples and experiences.
+
+topic_guide: |
+  Explore the interviewee's experience with programming languages:
+  1. Which programming languages do they use most frequently?
+  2. What do they like and dislike about each?
+  3. How do they choose a language for a new project?
+  4. What trends do they see in programming language adoption?
+
+questionnaire_schema:
+  type: object
+  required:
+    - primary_language
+    - experience_years
+    - satisfaction_rating
+    - key_themes
+  properties:
+    primary_language:
+      type: string
+      description: The interviewee's primary programming language
+    experience_years:
+      type: integer
+      description: Estimated years of programming experience
+    satisfaction_rating:
+      type: integer
+      minimum: 1
+      maximum: 5
+      description: Overall satisfaction with their current language stack (1-5)
+    key_themes:
+      type: array
+      items:
+        type: string
+      description: Main themes that emerged from the interview
+    additional_notes:
+      type: string
+      description: Any other observations from the interview
+
+num_interviews: 10
+max_concurrency: 5
+max_turns: 15
+output_dir: ./output
